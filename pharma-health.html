@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pharma & Health Financials</title>
+    <!-- Foundation only (Bootstrap removed: the two grids and resets conflict) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" type="text/css" href="css/pharma-health.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.2.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.1.0"></script>
+  </head>
+  <body>
+    <!-- ============ HEADER BAR ============ -->
+    <header class="dash-header">
+      <div class="grid-container">
+        <div class="grid-x grid-padding-x align-bottom">
+          <div class="cell">
+            <p class="eyebrow">Pharma & Health Financials</p>
+            <h1>The COVID-19 Years, In Pharma and Health Financials</h1>
+            <p class="lede">
+              This dashboard uses a dataset of annual financials from Kaggle,
+              capturing
+              <span class="term" tabindex="0" aria-describedby="def-revenue"
+                >revenue<span class="tip" role="tooltip" id="def-revenue"
+                  >Total money a company brings in from sales, before any costs
+                  are subtracted.</span
+                ></span
+              >,
+              <span class="term" tabindex="0" aria-describedby="def-margin"
+                >operating margin<span
+                  class="tip"
+                  role="tooltip"
+                  id="def-margin"
+                  >Operating income as a percentage of revenue: how much of each
+                  sales dollar is left after running the business.</span
+                ></span
+              >,
+              <span class="term" tabindex="0" aria-describedby="def-income"
+                >operating income<span
+                  class="tip"
+                  role="tooltip"
+                  id="def-income"
+                  >Revenue minus operating costs (production, R&D, sales and
+                  admin), before interest and taxes.</span
+                ></span
+              >,
+              <span class="term" tabindex="0" aria-describedby="def-rd"
+                >R&amp;D<span class="tip" role="tooltip" id="def-rd"
+                  >Research and development: spending on discovering and testing
+                  new drugs and products.</span
+                ></span
+              >, and
+              <span class="term" tabindex="0" aria-describedby="def-pipeline"
+                >pipeline size<span class="tip" role="tooltip" id="def-pipeline"
+                  >The number of drug candidates a company has in development, a
+                  signal of future revenue.</span
+                ></span
+              >
+              for
+              <span class="term" tabindex="0" aria-describedby="def-companies"
+                >30 pharmaceutical and healthcare companies<span
+                  class="tip"
+                  role="tooltip"
+                  id="def-companies"
+                  >Abbott Laboratories, AbbVie, Amgen, AstraZeneca, Bayer,
+                  Biogen, BioNTech, Boehringer Ingelheim, Bristol-Myers Squibb,
+                  Daiichi Sankyo, Danaher, Eli Lilly, Gilead Sciences, GSK,
+                  Hengrui Medicine Johnson & Johnson, Medtronic, Merck, Moderna,
+                  Novartis, Novo Nordisk, Pfizer, Regeneron, Roche, Sanofi,
+                  Stryker, Sun Pharma Takeda, Teva, Vertex Pharmaceuticals</span
+                ></span
+              >
+              from 2010 to 2026. The four charts follow one question: whether
+              companies kept their growth and profitability after the COVID-19
+              years (defined here as 2020 to 2023).
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid-container">
+      <!-- ============ HEADLINE NUMBERS (computed from the CSV in js) ============ -->
+      <section
+        class="grid-x grid-padding-x small-up-1 medium-up-2 large-up-4 kpis"
+        aria-label="Headline numbers"
+      >
+        <div class="cell">
+          <div class="card kpi">
+            <div class="card-section">
+              <p class="kpi-value" id="kpi-margin">–</p>
+              <p class="kpi-label">
+                companies saw operating margins shrink, before vs. after
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="card kpi">
+            <div class="card-section">
+              <p class="kpi-value" id="kpi-revenue">–</p>
+              <p class="kpi-label">companies grew revenue, before vs. after</p>
+            </div>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="card kpi">
+            <div class="card-section">
+              <p class="kpi-value" id="kpi-median">–</p>
+              <p class="kpi-label">
+                median company revenue growth, before vs. after
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="card kpi">
+            <div class="card-section">
+              <p class="kpi-value" id="kpi-drop">–</p>
+              <p class="kpi-label" id="kpi-drop-label">
+                change in combined revenue after its peak year
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ROW 1: the two landscape charts ============ -->
+      <section class="grid-x grid-padding-x">
+        <div class="cell large-5">
+          <article class="card chart-card">
+            <div class="card-divider">
+              <h2>Year-Over-Year Change in Revenue</h2>
+              <p>
+                By segment, 2012–2026. Shaded years are the COVID-19 years,
+                2020–2023.
+              </p>
+            </div>
+            <div class="card-section">
+              <figure><div id="pharma-graph-01"></div></figure>
+            </div>
+            <div class="card-section caption">
+              <p>
+                Year-over-year change in revenue for six pharmaceutical and
+                health segments, from 2012 to 2026. Growth was modest and mostly
+                positive before 2020, surged during the COVID-19 years (shaded),
+                and fell sharply in 2023 before recovering. Biotech and
+                Diagnostics show the largest swings, while Generics and Medical
+                Devices stay comparatively steady.
+              </p>
+            </div>
+          </article>
+        </div>
+        <div class="cell large-7">
+          <article class="card chart-card">
+            <div class="card-divider">
+              <h2>Revenue Growth vs. Operating Margin Change</h2>
+              <p>
+                Each dot is a company, before vs. after. Colors match the
+                segments in the revenue chart.
+              </p>
+            </div>
+            <div class="card-section">
+              <figure><div id="pharma-graph-04"></div></figure>
+            </div>
+            <div class="card-section caption">
+              <p>
+                Most companies grew revenue, but two-thirds saw their margins
+                shrink. The largest drops are Moderna and BioNTech, whose
+                margins fell about 40 percentage points as pandemic-era revenue
+                faded. Every company whose margin grew also grew its revenue.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ ROW 2: the two company-by-company charts ============ -->
+      <section class="grid-x grid-padding-x">
+        <div class="cell large-7">
+          <article class="card chart-card">
+            <div class="card-divider">
+              <h2>Operating Margin by Company and Year</h2>
+              <p>
+                Sorted by margin change, largest drop at top. Bold years are the
+                COVID-19 years.
+              </p>
+            </div>
+            <div class="card-section">
+              <figure><div id="pharma-graph-03"></div></figure>
+            </div>
+            <div class="card-section caption">
+              <p>
+                Most cells are a steady blue, with margins around 27% in a
+                typical year. The exceptions are Moderna and BioNTech, whose
+                margins reached about 45% in 2021–2022 and then turned negative,
+                and Pfizer, whose margin spiked in the same years before
+                settling well below its earlier level.
+              </p>
+            </div>
+          </article>
+        </div>
+        <div class="cell large-5">
+          <article class="card chart-card">
+            <div class="card-divider">
+              <h2>Change in Operating Income</h2>
+              <p>By company and segment, before vs. after, in USD billions.</p>
+            </div>
+            <div class="card-section">
+              <figure><div id="pharma-graph-02"></div></figure>
+            </div>
+            <div class="card-section caption">
+              <p>
+                Each bar is one company’s average annual operating income in
+                2023–26 minus its average in 2016–19. The segments are sorted by
+                total change. Moderna and BioNTech have no data before 2018, so
+                their early averages use 2018–19 only. 2026 may be partial or
+                estimated.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="grid-container dash-footer">
+      Data sourced from
+      <a
+        href="https://www.kaggle.com/datasets/sergionefedov/global-healthcare-and-pharma-2010-2026/code"
+        >Global Healthcare &amp; Pharma 2010-2026</a
+      >
+      uploaded to Kaggle by Sergey Nefedov.
+    </footer>
+
+    <script src="js/pharma-health.js"></script>
+  </body>
+</html>

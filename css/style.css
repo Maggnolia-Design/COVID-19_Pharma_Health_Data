@@ -1,0 +1,181 @@
+/* Portfolio shell. Each project keeps its own CSS inside its iframe,
+   so nothing here leaks into (or is overridden by) Foundation or wicked.css. */
+:root {
+  --ink: #1d2321;
+  --muted: #5f6a66;
+  --line: #dfe3e1;
+  --paper: #f6f5f1;
+  --card: #ffffff;
+  --accent: #2f6f5e;
+  --radius: 14px;
+  --max: 1400px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1.4rem/1.6 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 6rem 0 0 0;
+}
+.eyebrow {
+  font-size: 1.2rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.site-header h1 {
+  padding: 0.1rem 0;
+  font:
+    600 clamp(40px, 6vw, 68px)/1.05 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.01em;
+}
+.intro {
+  max-width: 40em;
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+.work-num {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.work-tags {
+  font-size: 1.2rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: block;
+}
+
+/* ---------- each embedded work ---------- */
+.work {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 4rem 0;
+  scroll-margin-top: 8px;
+}
+.work-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 4px 20px;
+  align-items: start;
+  margin-bottom: 4rem;
+  border-top: 2px solid var(--ink);
+  padding-top: 2rem;
+}
+.work-head .work-num {
+  font-size: 1.4rem;
+  margin-top: 2.3rem;
+}
+.work-head h2 {
+  margin-bottom: 2rem;
+  font:
+    600 clamp(2rem, 3vw, 2.4rem)/1.2 Georgia,
+    serif;
+}
+.work-head p {
+  margin: 0;
+  max-width: 46em;
+  color: var(--muted);
+}
+.open-link {
+  white-space: nowrap;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  margin: 2rem 0;
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+.open-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- the "browser window" around each iframe ---------- */
+.frame {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgb(29 35 33 / 0.08);
+}
+.frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  background: #fbfbf9;
+}
+.frame-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.frame-bar span {
+  margin-left: 10px;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+.frame iframe {
+  display: block;
+  width: 100%;
+  height: 85vh; /* fallback; js/embed.js grows it to fit the page */
+  min-height: 480px;
+  border: 0;
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  max-width: var(--max);
+  margin: 80px auto 0;
+  padding: 28px 24px 48px;
+  border-top: 1px solid var(--line);
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    padding-top: 56px;
+  }
+  .work-head {
+    grid-template-columns: auto 1fr;
+  }
+  .open-link {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 12px;
+  }
+}

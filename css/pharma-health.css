@@ -1,0 +1,231 @@
+/* Dashboard layout on Foundation 6 (XY grid + cards) */
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap");
+
+:root {
+  --ink: #222222;
+  --muted: #5a5a5a;
+  --line: #dcdfe4;
+  --page: #f3f4f6;
+  --card: #ffffff;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Wider than Foundation's default 75rem so the 7/5 rows have room */
+.grid-container {
+  margin: 0 auto;
+  max-width: 112rem;
+}
+
+/* ---------- Header bar ---------- */
+.dash-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  padding: 6rem 2rem 2rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.dash-header h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.eyebrow {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+.lede {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  margin: 1.5rem 0;
+  max-width: 100ch;
+}
+
+.legend-note {
+  font-size: 5rem;
+  line-height: 1.6;
+  color: var(--muted);
+  border-left: 3px solid var(--line);
+  padding-left: 1rem;
+  margin: 1rem 0 0;
+}
+
+p {
+  line-height: 1.4;
+}
+
+/* ---------- Term Descriptions ---------- */
+
+.term {
+  position: relative;
+  border-bottom: 1px dotted currentColor; /* signals "there's more here" */
+  cursor: help;
+  font-weight: 700;
+}
+
+.term .tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 4px);
+  width: max-content;
+  max-width: 260px;
+  padding: 0.8rem 1rem;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  border-radius: 6px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#def-companies {
+  left: 50%;
+  max-width: 540px;
+}
+/* little arrow */
+.term .tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #1f1f1f;
+}
+
+.term:hover .tip,
+.term:focus-visible .tip,
+.term:focus .tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.term:focus-visible {
+  outline: 2px solid #4c8bf5;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  margin-bottom: 0; /* the grid's margin-y handles spacing */
+  height: 100%; /* cards in one row share a height */
+}
+
+.card-divider {
+  display: block;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  padding: 2rem;
+}
+
+.card-divider h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.card-divider p {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 0.25rem 0 0;
+}
+
+.card-section {
+  padding: 2rem;
+}
+
+/* The caption sits at the bottom of the card even when its neighbour is taller */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card .caption {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  background: #fafafa;
+  border-radius: 0 0 10px 10px;
+}
+
+.caption p {
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+  max-width: 75ch;
+}
+
+figure {
+  margin: 0;
+  width: 100%;
+}
+
+figure > div {
+  width: 100%;
+}
+
+.grid-padding-x > .cell {
+  padding: 1rem;
+}
+
+/* ---------- Headline numbers ---------- */
+
+.kpi .card-section {
+  padding: 2rem;
+}
+
+.kpi-value {
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1;
+  margin: 0 0 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-label {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- Footer ---------- */
+.dash-footer {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+@media screen and (max-width: 39.9375em) {
+  .dash-header h1 {
+    font-size: 1.75rem;
+  }
+  .card-divider,
+  .card-section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
